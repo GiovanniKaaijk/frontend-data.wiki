@@ -5,4 +5,5 @@
 
 ## Historical events
 See all historical world events pop up to discover relationships between the objects found and the events.
+
 <img src="https://user-images.githubusercontent.com/43671292/69046398-24600280-09f9-11ea-9f15-91942af2316b.png" width="550px" />
