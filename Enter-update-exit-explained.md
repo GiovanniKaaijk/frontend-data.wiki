@@ -74,7 +74,7 @@ My data:
 }
 Here geometry contains all the data for geoJSON to render the map. Properties contains the data for the tooltip and the heatmap.
 ```
-Enter
+#### Enter
 ```js
 let scaleColor = d3.scaleSqrt()
         .domain([0, (state.highestCount)])
@@ -112,7 +112,7 @@ g.selectAll('path')
 ```
 First I'm creating all country paths, then I am binding functions to each path to be run on click, mousemove, mouseover and mouseout. At the very end I'm binding the colors to the paths, based on their count. For the scaleSqrt function, the growth is sub-linear, which means that more of the input values fall in the last part of the output range, this prevents one country from becoming too dominant.
 
-Update
+#### Update
 ```js
 svg.selectAll('g')
         .data(state.dataCount)
@@ -124,7 +124,7 @@ svg.selectAll('g')
 ```
 For the update selection, I select all countries again, together with the new data. I then style them again with a new fill. I'm not using .exit() .remove() in this case because I want to unchanged countries to be displayed.
 
-Exit
+#### Exit
 ```js
 let text = g.selectAll('text').data(eventArray)
     text
