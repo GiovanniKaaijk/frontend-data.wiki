@@ -64,3 +64,78 @@ svg.selectAll('Element')
   .remove()
 ```
 Usually when you are using exit(), you also use remove() to remove these objects.
+## Usage in my own project
+My data:
+```js
+{
+  geometry: {type: "Polygon", coordinates: Array(1)}
+  id: "AFG"
+  properties: {name: "Afghanistan", count: 75}
+}
+Here geometry contains all the data for geoJSON to render the map. Properties contains the data for the tooltip and the heatmap.
+```
+Enter
+```js
+let scaleColor = d3.scaleSqrt()
+        .domain([0, (state.highestCount)])
+        .range(['#ffffff', 'red']);
+g.selectAll('path')
+    .data(state.dataCount) 
+    .enter()
+    .append('path')
+        .attr('d', pathCreator)
+        .attr('class', 'country')
+        .style('stroke', 'black')
+        .style('stroke-opacity', 0.2)
+        .style('fill', "white")
+        .on('mouseover', function() {
+            d3.select(this)
+                .style('stroke-opacity', 1)
+        })
+        .on('mouseout', function() {
+            d3.select(this)
+                .style('stroke-opacity', 0.2)
+            tooltip.style("visibility", "hidden")
+        })
+        .on("click", (d) => { historicMoments(d, state.timeFilter.firstValue, state.timeFilter.secondValue);
+            tooltip
+            .style("visibility", "visible")
+            .text(d.properties.name + ': ' + d.properties.count + ' objecten')
+        })
+        .on("mousemove", (d) => {
+            tooltip
+            .style("top", (event.pageY-40)+"px")
+            .style("left",(event.pageX-35)+"px")})
+        .transition()
+        .duration(300)
+        .style('fill', (d) => scaleColor(d.properties.count))
+```
+First I'm creating all country paths, then I am binding functions to each path to be run on click, mousemove, mouseover and mouseout. At the very end I'm binding the colors to the paths, based on their count. For the scaleSqrt function, the growth is sub-linear, which means that more of the input values fall in the last part of the output range, this prevents one country from becoming too dominant.
+
+Update
+```js
+svg.selectAll('g')
+        .data(state.dataCount)
+        .enter()
+        .selectAll('.country')
+        .transition()
+        .duration(300)
+        .style('fill', (d) => scaleColor(d.properties.count))
+```
+For the update selection, I select all countries again, together with the new data. I then style them again with a new fill. I'm not using .exit() .remove() in this case because I want to unchanged countries to be displayed.
+
+Exit
+```js
+let text = g.selectAll('text').data(eventArray)
+    text
+      .enter()
+      .append('text')
+      .text( (d) => { return d.Colony + ' ' + d.PeriodOfTime })
+      .attr("font-family", "sans-serif")
+      .attr("font-size", "16px")
+      .attr("x", () => { return 20 })
+      .attr("y", (d) => { return d.y })
+      .exit()
+      .remove()
+```
+I use the exit() selection in the colonial history section. When a user clicks on a new country, the colony history should change to the other country his history. The previous country its history should be deleted, which is what I am doing with .remove ().
