@@ -12,8 +12,6 @@ I will be using the following data:
 
 SPARQL query for the locations:
 ```
-PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
-PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX dct: <http://purl.org/dc/terms/>
 PREFIX wgs84: <http://www.w3.org/2003/01/geo/wgs84_pos#>
 PREFIX geo: <http://www.opengis.net/ont/geosparql#>
@@ -21,19 +19,20 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 PREFIX gn: <http://www.geonames.org/ontology#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-
-SELECT ?cho ?placeName ?date WHERE {
-    ?cho skos:exactMatch/gn:parentCountry ?land .
-    ?land gn:name ?placeName .
-    OPTIONAL { ?cho dct:created ?date }
-} 
-LIMIT 10000
+    
+    SELECT ?cho ?placeName ?date WHERE {
+        ?cho dct:spatial ?place .
+        ?place skos:exactMatch/gn:parentCountry ?land .
+        ?land gn:name ?placeName .
+        ?cho dct:created ?date .
+        FILTER(xsd:integer(?date) >= ${firstvalue} && xsd:integer(?date) <= ${secondvalue})
+    } LIMIT 10000 `
 ```
 Result
 ```js
 {
-    cho: {type: "uri", value: "https://hdl.handle.net/20.500.11840/termmaster8241"}
-    placeName: {type: "literal", value: "Nederland"}
+    date: "1926"
+    placeName: "Indonesia"
 }
 ```
 
