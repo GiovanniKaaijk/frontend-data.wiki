@@ -1,6 +1,7 @@
 ## Concept
 
 A user can see where the objects come from in a certain year. Via the timeline the user can select a specific area of which years he / she wants to display. The user can explore the map by zooming in on specific arias.
+When a user clicks on a specific country, the user can see the colonial history of this country.
 
 ## Data
 
