@@ -14,6 +14,7 @@ D3 has a lot of features, it also gives you complete control over your visualiza
 ## My D3 creations
 
 - [Rendering the world map](https://github.com/GiovanniKaaijk/frontend-data/wiki/My-features#rendering-my-world-map)
+- [Filling in the heatmap](https://github.com/GiovanniKaaijk/frontend-data/wiki/4-My-features#filling-the-heatmap)
 - [Zoom and highlighting](https://github.com/GiovanniKaaijk/frontend-data/wiki/My-features#zooming-and-highlighting)
 - [Colonial history](https://github.com/GiovanniKaaijk/frontend-data/wiki/My-features#colonial-history)
 - [Enter](https://github.com/GiovanniKaaijk/frontend-data/wiki/Enter-update-exit-explained#enter)
