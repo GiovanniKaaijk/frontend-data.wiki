@@ -81,6 +81,23 @@ results.forEach(result => {
   }
 })
 ```
+## Filling the heatmap
+```js
+let scaleColor = d3.scaleSqrt()
+        .domain([0, (state.highestCount)])
+        .range(['#ffffff', 'red']);
+g.selectAll('path')
+    .data(state.dataCount) 
+    .enter()
+    .append('path')
+        .attr('d', pathCreator)
+        ...
+    .transition()
+        .duration(300)
+        .style('fill', (d) => scaleColor(d.properties.count))
+```
+First I am creating all paths of the countries, later on at .style I run a function where the data of the element has been passed into the parameters. In the function I return the color created by the scaleColor function.
+
 Then my map looked as desired, I now wanted to add zooming and highlighting to the map.
 <img width="500" alt="Schermafbeelding 2019-11-14 om 14 16 18" src="https://user-images.githubusercontent.com/43671292/68860278-82cf6d00-06e9-11ea-92b6-07dba0ee7684.png">
 
